@@ -259,6 +259,10 @@ nav [data-tip]::after{bottom:auto;top:calc(100% + 8px)}
  .links a::after{display:none}
  .explore{border-color:var(--jam)}
 }
+.badge.nb{background:color-mix(in srgb,var(--crust) 16%,transparent);color:var(--crust)}
+.family{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+.family summary{cursor:pointer;font-weight:700;padding:12px 0;color:var(--jam);list-style:none}.family summary::after{content:" +"}.family[open] summary::after{content:" –"}
+.family ul{list-style:none;margin:0;padding:0 0 4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 16px;font-size:15px;color:var(--mute)}.family li b{display:block;color:var(--ink)}
 .wm{position:fixed;inset:0;z-index:90;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260'%3E%3Ctext x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23A3242C' fill-opacity='.13'%3EPREVIEW %C2%B7 NOT FOR USE%3C/text%3E%3C/svg%3E")}
 .pvbar{position:fixed;left:0;right:0;bottom:0;z-index:95;background:#A3242C;color:#fff;text-align:center;font:600 14px "Archivo",system-ui,sans-serif;padding:10px 16px}
 body{-webkit-user-select:none;user-select:none;padding-bottom:42px} input{-webkit-user-select:text;user-select:text}
@@ -336,7 +340,7 @@ img{-webkit-user-drag:none}
   <div class="htext">
    <img class="logo rv" src="img/logo.png" alt="National Pastry Bake Shop, Scranton, Pa.">
    <h1 class="rv">Fresh from the oven, <em>every Scranton morning.</em></h1>
-   <p class="lede rv">A kosher bakery on North Main Avenue. Hard rolls, danish, cannoli, custom cakes and pies — from the bakery behind National Bakery, now celebrating 80 years.</p>
+   <p class="lede rv">A kosher bakery on North Main Avenue. Hard rolls, danish, cannoli, custom cakes and pies — from the family behind National Bakery, baking in Scranton since 1946.</p>
    <div class="ctas rv"><a class="btn pri" href="#menu">Explore the menu</a><a class="btn" href="#contact">Contact us</a></div>
    <div class="facts rv"><span><b>98%</b> recommend · 51 Facebook reviews</span><span>Curbside pickup</span><span>2 Scranton locations</span></div>
   </div>
@@ -361,11 +365,12 @@ img{-webkit-user-drag:none}
 <section class="band alt" id="about">
  <div class="wrap agrid">
   <div class="rv">
-   <h2>Part of the neighborhood for generations.</h2>
-   <p style="margin-top:20px">National Pastry Bake Shop is a family-run kosher bakery in North Scranton, known for time-honored recipes and the kind of hospitality people remember from childhood.</p>
-   <p>Its sister shop, National Bakery on Capouse Avenue, is part of the same bakery — and they celebrated 80 years with cakes piped "National Bakery 80 yrs." Every day the case fills with fresh breads, rolls, pastries, pies and celebration cakes.</p>
+   <h2>Baking for Scranton since 1946.</h2>
+   <p style="margin-top:20px">National Pastry Bake Shop is the North Main Avenue pastry shop of National Bakery, a family-owned kosher bakery founded in 1946 in Scranton's Pinebrook section. Eighty years on, the Fox family still runs it, and they celebrated with cakes piped "National Bakery 80 yrs."</p>
+   <p>Everything is baked the old-fashioned way, with no preservatives. The bakers belong to the Bread Bakers Guild of America, and the same ovens that fill this pastry case also supply restaurants, delis and hoagie shops across the region.</p>
    <p>When a fellow Scranton bakery had to close its doors for a while, they posted an open offer to help anyone in need of baked goods. That's the spirit behind the counter.</p>
-   <div class="pillars"><div><b>Kosher</b>Pastries &amp; breads</div><div><b>Fresh daily</b>Rolls, danish, pies</div><div><b>Made to order</b>Cakes, trays, holidays</div></div>
+   <div class="pillars"><div><b>Since 1946</b>Family-owned, 80 years</div><div><b>Kosher</b>No preservatives</div><div><b>Guild bakers</b>Bread Bakers Guild of America</div></div>
+   <details class="family"><summary>Meet the family behind the bakery</summary><ul><li><b>William Fox</b> Owner</li><li><b>Courtney Fox</b> Quality Assurance Director</li><li><b>Catherine Fox</b> Marketing &amp; Business Development</li><li><b>Candace Fox</b> Global Logistics Director</li><li><b>Bill Fox, Jr.</b> Product Delivery Director</li><li><b>Crystal Fox</b> Customer Service Manager</li><li><b>Edward Fox</b> Apprentice</li></ul><p class="note" style="margin:8px 0 0">As listed on <a class="tlink go" href="https://nationalbakerynepa.com/about/" target="_blank" rel="noopener">National Bakery's About page</a>.</p></details>
   </div>
   <div class="photos rv"><img src="img/danish.jpg" alt="Trays of fruit danish fresh from the oven" loading="lazy"><img src="img/cakes-80yrs.jpg" alt="Round cakes piped with 'National Bakery 80 yrs' and sprinkles" loading="lazy"></div>
  </div>
@@ -472,14 +477,22 @@ const dir=a=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComp
 
 const LOCS=[
  {id:'main',name:'National Pastry Bake Shop',addr:'1303 N Main Ave, Scranton, PA 18508',tel:'+15703438826',telTxt:'570-343-8826',img:'img/main-ave.jpg',note:'Kosher bakery · curbside pickup'},
- {id:'capouse',name:'National Bakery',addr:'1100 Capouse Ave, Scranton, PA 18509',tel:'+15703431609',telTxt:'570-343-1609',img:'img/capouse.jpg',note:'Sister shop on Capouse Avenue'}
+ {id:'capouse',name:'National Bakery',addr:'1100 Capouse Ave, Scranton, PA 18509',tel:'+15703431609',telTxt:'570-343-1609',img:'img/capouse.jpg',note:'The original bakery · breads & wholesale'}
 ];
 const CATS=['All','Breads & rolls','Pastries','Cakes & pies','Cookies & treats','Trays & orders'];
 const P=[
- {id:'hard-rolls',n:'Hard rolls',c:'Breads & rolls',d:'The item customers praise most — crisp outside, soft inside. Pre-order by the dozens for gatherings.',src:'Facebook reviews and the bakery\'s roll pre-order post'},
+ {id:'hard-rolls',n:'Kaiser hard rolls',c:'Breads & rolls',d:'The item customers praise most — crisp outside, soft inside. Pre-order by the dozens for gatherings.',src:'Facebook reviews and the bakery\'s roll pre-order post'},
  {id:'bread',n:'Fresh-baked bread',c:'Breads & rolls',img:'img/loaf.jpg',d:'Scored, golden loaves cooling on the rack, straight from the ovens.',src:'Bakery photo'},
  {id:'french-rolls',n:'French rolls',c:'Breads & rolls',d:'Classic French rolls, available by the dozen for parties.',src:'Roll pre-order post on Facebook'},
- {id:'buns',n:'Cocktail & wiener buns',c:'Breads & rolls',d:'Party-size cocktail buns and wiener buns for cookouts and gatherings.',src:'Roll pre-order post on Facebook'},
+ {id:'buns',n:'All-purpose rolls (wiener buns)',c:'Breads & rolls',d:'The rolls served on Texas wiener days at restaurants and hoagie shops all over Scranton. National Bakery says it\'s the only bakery in the area that makes them. Cocktail buns too.',src:'National Bakery website and roll pre-order post on Facebook'},
+{id:'french-horns',n:'French horns',c:'Breads & rolls',nb:1,d:'A National Bakery specialty, listed alongside its famous hard rolls.',src:'National Bakery website (Bakery Goods page)'},
+ {id:'italian',n:'Italian bread',c:'Breads & rolls',nb:1,d:'Crunchy-crusted Italian bread that reminds customers of the bread they grew up on.',src:'National Bakery website (Bakery Goods page)'},
+ {id:'sourdough',n:'Sourdough bread',c:'Breads & rolls',nb:1,d:'Made by the true sourdough method with no added yeast. Stays fresh for days without preservatives. Baked daily.',src:'National Bakery website (Bakery Goods page)'},
+ {id:'baguette',n:'French baguette',c:'Breads & rolls',nb:1,d:'A French-style baguette baked fresh daily, hard to find in the area.',src:'National Bakery website (Bakery Goods page)'},
+ {id:'rye',n:'Rye bread',c:'Breads & rolls',nb:1,d:'Classic rye from the same old-fashioned, no-preservative ovens.',src:'National Bakery website (Bakery Goods page)'},
+ {id:'pullman',n:'Pullman bread',c:'Breads & rolls',nb:1,d:'A sandwich loaf from the National Bakery bread lineup.',src:'National Bakery website (Bakery Goods page)'},
+ {id:'whole-wheat',n:'100% whole wheat bread',c:'Breads & rolls',nb:1,d:'Truly 100% whole wheat, which is hard to find in local grocery stores.',src:'National Bakery website (Bakery Goods page)'},
+ {id:'sandwich',n:'White & wheat sandwich bread',c:'Breads & rolls',nb:1,d:'Soft crust, tender crumb, made for traditional American-style sandwiches.',src:'National Bakery website (Bakery Goods page)'},
  {id:'semis',n:'Semis & hoagie buns',c:'Breads & rolls',d:'Ask for semis and hoagie buns with your roll order.',src:'Roll pre-order post on Facebook'},
  {id:'danish',n:'Fruit danish',c:'Pastries',img:'img/danish.jpg',d:'Swirled danish topped with cherry, blueberry and more, fresh off the tray.',src:'Bakery photo'},
  {id:'iced',n:'Iced pastries',c:'Pastries',img:'img/turnovers.jpg',d:'Flaky, cinnamon-dusted pastry squares finished with a drizzle of white icing.',src:'Bakery photo'},
@@ -497,6 +510,7 @@ const P=[
  {id:'pizza',n:'Bakery pizza trays',c:'Trays & orders',d:'Classic bakery-style pizza by the tray.',src:'DiscoverNEPA listing'},
  {id:'trays',n:'Cookie trays & bagel baskets',c:'Trays & orders',d:'Put together for parties, offices and holidays — order ahead.',src:'DiscoverNEPA listing'},
  {id:'delivery',n:'Gift delivery',c:'Trays & orders',d:'Customers send sweet thank-yous through the delivery service. "I will absolutely be doing this again!!"',src:'Facebook reviews'},
+ {id:'wholesale',n:'Wholesale for businesses',c:'Trays & orders',nb:1,d:'Daily bread and roll orders for restaurants, delis, hoagie shops and grocery stores, delivered by National Bakery.',src:'National Bakery website'},
  {id:'holiday',n:'Holiday pre-orders',c:'Trays & orders',seasonal:1,d:'Order forms open before Valentine\'s and other holidays — watch Facebook for the link and cut-off date.',src:'Facebook posts'}
 ];
 const R=[
@@ -506,7 +520,10 @@ const R=[
  {n:'Matthew B.',t:'I haven\'t EVER had a better cake!!! … The icing was rich tasting but not overly sugary. The actual cake was a marble and to die for!! … If I ever need a cake again I will be ordering National Bakery!!',w:'Facebook review',tags:['Knowledgeable staff','Fresh food']},
  {n:'Faith S.',t:'National Bakery makes hard rolls just like the bakery from my old home town - SO worth the trip to Scranton!!!',w:'Facebook comment · 2 years ago'},
  {n:'Due Cannoli',t:'Outstanding local bakery. All their pastry is fresh and delicious.',w:'Facebook review'},
- {n:'Sue V.',t:'Great bakery, always great pastries and breads, outstanding employees.',w:'Facebook review'}
+ {n:'Sue V.',t:'Great bakery, always great pastries and breads, outstanding employees.',w:'Facebook review'},
+ {n:'Ryan R.',t:'Best bread in town! My favorite bakery offering a wide variety of breads and pastries at a good price.',w:'on National Bakery\'s website',site:1},
+ {n:'Electric City Axe Throwing',t:'There are so many delicious sweets to choose from and I think we\'ll be visiting on a regular basis! It\'s perfect for anyone with a sweet tooth or anyone that wants some tasty bread.',w:'on National Bakery\'s website',site:1},
+ {n:'Harold R.',t:'Friendly staff, great prices, baked fresh daily. Our #1 supplier of rolls and buns. Won\'t settle for anything less!!',w:'on National Bakery\'s website',site:1}
 ];
 const G=[
  ['img/danish.jpg','Fruit danish fresh off the tray'],['img/loaf.jpg','Scored bread cooling on the rack'],['img/cakes-80yrs.jpg','80 years of National Bakery'],['img/valentine.jpg','Valentine\'s cupcakes, cannoli, strawberries and linzer'],['img/turnovers.jpg','Iced pastries'],['img/pumpkin-roll.jpg','Pumpkin roll and cream pies'],['img/jam-bars.jpg','Jam-filled bars'],['img/main-ave.jpg','The shop on N Main Ave'],['img/capouse.jpg','National Bakery on Capouse Ave']
@@ -520,7 +537,7 @@ const tile=p=>p.img?`<img src="${p.img}" alt="${esc(p.n)}" loading="lazy">`:itil
 function renderMenu(){
  const q=$('#mq').value.trim().toLowerCase();
  const list=P.filter(p=>(cat==='All'||p.c===cat)&&(!q||(p.n+' '+p.d+' '+p.c).toLowerCase().includes(q)));
- $('#grid').innerHTML=list.map(p=>`<article class="card" id="product-${p.id}" data-p="${p.id}" tabindex="0" role="button" aria-label="${esc(p.n)} — explore details"><div class="ph">${tile(p)}</div><div class="bd"><span class="cat">${esc(p.c)}${p.seasonal?'<span class="badge">Seasonal</span>':''}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><span class="explore">Explore details <svg class="i" style="width:16px;height:16px"><use href="#i-r"/></svg></span></div></article>`).join('');
+ $('#grid').innerHTML=list.map(p=>`<article class="card" id="product-${p.id}" data-p="${p.id}" tabindex="0" role="button" aria-label="${esc(p.n)} — explore details"><div class="ph">${tile(p)}</div><div class="bd"><span class="cat">${esc(p.c)}${p.seasonal?'<span class="badge">Seasonal</span>':''}${p.nb?'<span class="badge nb">National Bakery</span>':''}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><span class="explore">Explore details <svg class="i" style="width:16px;height:16px"><use href="#i-r"/></svg></span></div></article>`).join('');
  $('#empty').style.display=list.length?'none':'block';
 }
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderMenu();});
@@ -541,14 +558,14 @@ document.addEventListener('keydown',e=>{
 
 function openDetail(id){
  const p=P.find(x=>x.id===id);if(!p)return;
- $('#dpanel').innerHTML=`<div class="ph">${p.img?`<img src="${p.img}" alt="${esc(p.n)}">`:itile(p.n)}</div><div class="in"><span class="cat">${esc(p.c)}${p.seasonal?'<span class="badge">Seasonal</span>':''}</span><h3 id="dtitle" style="font-size:32px;margin:6px 0 12px">${esc(p.n)}</h3><p>${esc(p.d)}</p><p style="color:var(--mute)"><b style="color:var(--ink)">Price:</b> not published online — ask at the counter or call.</p><div class="ctas"><a class="btn pri" href="tel:+15703438826"><svg class="i"><use href="#i-phone"/></svg>Call 570-343-8826</a><button class="btn" data-close>Close</button></div><div class="src">Source: ${esc(p.src)}</div></div>`;
+ $('#dpanel').innerHTML=`<div class="ph">${p.img?`<img src="${p.img}" alt="${esc(p.n)}">`:itile(p.n)}</div><div class="in"><span class="cat">${esc(p.c)}${p.seasonal?'<span class="badge">Seasonal</span>':''}</span><h3 id="dtitle" style="font-size:32px;margin:6px 0 12px">${esc(p.n)}</h3><p>${esc(p.d)}</p>${p.nb?'<p style="color:var(--mute)"><b style="color:var(--ink)">Where:</b> baked by National Bakery. Always at the Capouse Ave shop (570-343-1609); call to check today\'s stock at N Main Ave.</p>':''}<p style="color:var(--mute)"><b style="color:var(--ink)">Price:</b> not published online — ask at the counter or call.</p><div class="ctas"><a class="btn pri" href="tel:+15703438826"><svg class="i"><use href="#i-phone"/></svg>Call 570-343-8826</a><button class="btn" data-close>Close</button></div><div class="src">Source: ${esc(p.src)}</div></div>`;
  openOv($('#dov'),'[data-close]');
 }
 $('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openDetail(c.dataset.p);});
 $('#grid').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDetail(c.dataset.p);}});
 
 /* REVIEWS */
-$('#track').innerHTML=R.map(r=>`<article class="rcard"><blockquote>${esc(r.t)}</blockquote>${r.tags?`<div class="rtags">${r.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<div class="who"><span><b>${esc(r.n)}</b>Recommends · ${esc(r.w)}</span><a class="tlink go" href="https://www.facebook.com/NationalPastryBakeShop/reviews" target="_blank" rel="noopener">View on Facebook</a></div></article>`).join('');
+$('#track').innerHTML=R.map(r=>`<article class="rcard"><blockquote>${esc(r.t)}</blockquote>${r.tags?`<div class="rtags">${r.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<div class="who"><span><b>${esc(r.n)}</b>${r.site?'Customer review':'Recommends'} · ${esc(r.w)}</span><a class="tlink go" href="${r.site?'https://nationalbakerynepa.com/':'https://www.facebook.com/NationalPastryBakeShop/reviews'}" target="_blank" rel="noopener">${r.site?'View source':'View on Facebook'}</a></div></article>`).join('');
 const step=(el,d)=>{const c=el.firstElementChild;const w=c?c.getBoundingClientRect().width+18:300;el.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
 $('#rprev').onclick=()=>step($('#track'),-1);$('#rnext').onclick=()=>step($('#track'),1);
 $('#track').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step($('#track'),1);if(e.key==='ArrowLeft')step($('#track'),-1);});
@@ -574,7 +591,10 @@ const HUB=[
  {ic:'mail',t:'Email the bakery',s:'national.pastry@gmail.com',h:'mailto:national.pastry@gmail.com',copy:'national.pastry@gmail.com',go:'Write an email'},
  {ic:'chat',t:'Message on Facebook',s:'Chat with the bakery',h:'https://m.me/NationalPastryBakeShop',ext:1,go:'Open Messenger'},
  {ic:'fb',t:'Follow on Facebook',s:'6.2K followers · posts, specials, order forms',h:FB,ext:1,go:'Open Facebook'},
- {ic:'pin',t:'Directions to N Main Ave',s:'1303 N Main Ave, Scranton',h:dir(LOCS[0].addr),ext:1,go:'Open in Google Maps'}
+ {ic:'pin',t:'Directions to N Main Ave',s:'1303 N Main Ave, Scranton',h:dir(LOCS[0].addr),ext:1,go:'Open in Google Maps'},
+ {ic:'ext',t:'National Bakery website',s:'Capouse Ave shop, breads & wholesale',h:'https://nationalbakerynepa.com/',ext:1,go:'Visit website'},
+ {ic:'fb',t:'National Bakery on Facebook',s:'The Capouse Ave shop\'s page',h:'https://www.facebook.com/NationalBakeryScranton',ext:1,go:'Open Facebook'},
+ {ic:'mail',t:'Wholesale inquiries',s:'Restaurants, delis, grocery stores',h:'https://nationalbakerynepa.com/contact-us',ext:1,go:'Open the business form'}
 ];
 $('#hub').innerHTML=HUB.map(a=>`<div class="act rv"><span class="ico" data-tip="${esc(a.go)}"><svg class="i"><use href="#i-${a.ic}"/></svg></span><span class="actrow"><a href="${esc(a.h)}" ${a.ext?'target="_blank" rel="noopener"':''} style="text-decoration:none"><b>${esc(a.t)}</b><span>${esc(a.s)}</span><span class="doit">${esc(a.go)} →</span></a>${a.copy?`<button class="copy" data-copy="${esc(a.copy)}"><svg class="i" style="width:14px;height:14px"><use href="#i-copy"/></svg>Copy</button>`:''}</span></div>`).join('');
 $('#hub').addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.lastChild.textContent='Copied';}catch(_){b.lastChild.textContent='Select & copy above';}setTimeout(()=>b.lastChild.textContent='Copy',1800);});
@@ -590,7 +610,9 @@ const IDX=[
  {g:'Contact',t:'Prices',d:'Prices aren\'t published online — ask at the counter or call 570-343-8826.',k:'price cost how much',go:()=>jump('#menu')},
  {g:'Ordering',t:'Pre-orders, trays & delivery',d:'Holiday order forms, rolls by the dozen, custom cakes, trays and delivery.',k:'order preorder delivery pickup curbside cake tray',go:()=>jump('#contact')},
  ...R.map(r=>({g:'Reviews',t:r.n,d:r.t,k:'review rating recommend',go:()=>jump('#reviews')})),
- {g:'About',t:'Our story',d:'Family-run kosher bakery in North Scranton; 80 years of National Bakery.',k:'about history kosher family',go:()=>jump('#about')}
+ {g:'About',t:'Our story',d:'Family-owned kosher bakery founded in 1946 in Pinebrook, Scranton; run by the Fox family.',k:'about history kosher family 1946 fox owner since guild',go:()=>jump('#about')},
+ {g:'Ordering',t:'Wholesale',d:'Daily bread and roll orders for restaurants, delis and grocery stores. National Bakery business form.',k:'wholesale business restaurant deli supplier bulk',go:()=>jump('#hub')},
+ {g:'Contact',t:'National Bakery website',d:'nationalbakerynepa.com',k:'website national bakery capouse',go:()=>jump('#hub')}
 ];
 function jump(sel){closeOv($('#sov'));const el=$(sel);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}
 const hl=(s,q)=>{const e=esc(s);if(!q)return e;const i=e.toLowerCase().indexOf(esc(q).toLowerCase());return i<0?e:e.slice(0,i)+'<mark>'+e.slice(i,i+esc(q).length)+'</mark>'+e.slice(i+esc(q).length);};
