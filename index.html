@@ -63,7 +63,7 @@ nav.top.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-f
 .hero-pin .wrap{width:100%}
 .hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,3vw,48px);align-items:center;position:relative;z-index:2}
 .htext{position:relative;z-index:3}
-.hero .logo{width:min(340px,70%);margin-bottom:22px}
+.hero-logo{position:absolute;left:50%;top:-30%;width:min(340px,62%);translate:-50% 0;z-index:3;will-change:transform,opacity}
 .hero h1 em{font-style:normal;color:var(--crust)}
 .lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin:22px 0 30px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
@@ -77,7 +77,7 @@ nav.top.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-f
 .bshadow{position:absolute;left:8%;right:8%;bottom:-9%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,20,5,.35),transparent);will-change:transform,opacity}
 .crumb{position:absolute;width:var(--s);height:var(--s);border-radius:40% 55% 45% 60%;background:radial-gradient(circle at 35% 35%,#F2D7A8,#C98E4C);opacity:0;will-change:transform,opacity}
 .hint-break{position:absolute;right:0;bottom:-13%;font-family:"Yellowtail",cursive;font-size:24px;color:var(--jam);z-index:3;transition:opacity .4s}
-.tag{position:absolute;left:0;top:-4%;z-index:3;background:var(--sign);color:var(--cream);padding:12px 18px;border-radius:12px;font:800 15px "Archivo",system-ui,sans-serif;font-stretch:75%;transform:rotate(-3deg)}
+.tag{position:absolute;left:-2%;bottom:4%;z-index:3;background:var(--sign);color:var(--cream);padding:12px 18px;border-radius:12px;font:800 15px "Archivo",system-ui,sans-serif;font-stretch:75%;transform:rotate(-3deg)}
 .tag span{font-family:"Yellowtail";font-size:24px;color:#F0B56C;font-weight:400;display:block;line-height:1}
 .scrollcue{position:absolute;left:50%;bottom:18px;z-index:3;translate:-50% 0;font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:6px}
 .scrollcue i{width:2px;height:34px;background:linear-gradient(var(--crust),transparent);animation:cue 2s infinite}
@@ -281,7 +281,7 @@ img{-webkit-user-drag:none}
  .hgrid{grid-template-columns:minmax(0,1fr);gap:8px}
  .stage{width:100%;margin:0 auto}
  .bread{width:100%}
- .htext .logo,.hero .tag,.hint-break{display:none}
+ .hero-logo,.hero .tag,.hint-break{display:none}
  .hero h1{font-size:clamp(34px,9.5vw,44px)}
  .hero .lede{font-size:16px;margin:14px 0 18px}
  .hero .ctas{flex-wrap:nowrap}.hero .ctas .btn{padding:0 18px;font-size:15px}
@@ -338,7 +338,6 @@ img{-webkit-user-drag:none}
  <div class="hero-pin hero">
  <div class="wrap hgrid">
   <div class="htext">
-   <img class="logo rv" src="img/logo.png" alt="National Pastry Bake Shop, Scranton, Pa.">
    <h1 class="rv">Fresh from the oven, <em>every Scranton morning.</em></h1>
    <p class="lede rv">A kosher bakery on North Main Avenue. Hard rolls, danish, cannoli, custom cakes and pies — from the family behind National Bakery, baking in Scranton since 1946.</p>
    <div class="ctas rv"><a class="btn pri" href="#menu">Explore the menu</a><a class="btn" href="#contact">Contact us</a></div>
@@ -346,6 +345,7 @@ img{-webkit-user-drag:none}
   </div>
   <div class="stage" id="stage">
    <div class="glow"></div>
+   <img class="logo hero-logo" id="heroLogo" src="img/logo.png" alt="National Pastry Bake Shop, Scranton, Pa.">
    <div class="tag"><span>fresh daily</span>Kosher bakery · N Main Ave</div>
    <div class="bread" id="bread" role="img" aria-label="The bakery's golden scored loaf, which breaks apart as you scroll">
     <div class="bshadow" id="bshadow"></div>
@@ -643,7 +643,7 @@ const watchRv=()=>$$('.rv:not(.in)').forEach(el=>rvObs.observe(el));watchRv();
 
 /* THE BREAD — scroll-synced, fully reversible break sequence */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const wrapEl=$('#home'),whole=$('#whole'),glow=$('.hero .glow'),pcs=$$('#bread .pc:not(.whole)'),bsh=$('#bshadow'),hintB=$('#hintBreak');
+const heroLogo=$('#heroLogo'),heroTag=$('.hero .tag'),wrapEl=$('#home'),whole=$('#whole'),glow=$('.hero .glow'),pcs=$$('#bread .pc:not(.whole)'),bsh=$('#bshadow'),hintB=$('#hintBreak');
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const seg=(p,a,b)=>clamp((p-a)/(b-a));
 const ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;          // easeInOutCubic
@@ -683,6 +683,7 @@ function renderBread(p){
  crumbEls.forEach((el,i)=>{const c=CR[i];const t=clamp((p-c.t0)/.5);const vis=t>0&&t<1?Math.sin(Math.PI*t):0;
   el.style.transform=`translate(${c.dx*t*60}px,${c.dy*t*t*4}px) rotate(${c.rot*t}deg)`;el.style.opacity=(vis*.95*(1-seg(p,.8,.95))).toFixed(3);});
  hintB.style.opacity=(1-seg(p,.02,.12)).toFixed(3);
+ const lf=seg(p,.08,.34);heroLogo.style.opacity=(1-lf).toFixed(3);heroLogo.style.transform=`translateY(${(-40*ez(lf)).toFixed(1)}px) scale(${(1-.08*lf).toFixed(3)})`;heroTag.style.opacity=(1-lf).toFixed(3);
  const w=1-seg(p,.08,.13);whole.style.opacity=w.toFixed(3);whole.style.visibility=w<=0?'hidden':'visible';
  glow.style.opacity=(1-t3).toFixed(3);
 }
